@@ -64,16 +64,16 @@ export function TestimonialsSection() {
               Student Success Stories
             </span>
           </div>
-          
+
           <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             Trusted by
             <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               {' '}10,000+ students
             </span>
           </h2>
-          
+
           <p className="mb-16 text-lg text-muted-foreground sm:text-xl">
-            See how Assignly has helped students at top universities improve their writing 
+            See how Assignly has helped students at top universities improve their writing
             and achieve academic success.
           </p>
         </div>
@@ -92,7 +92,7 @@ export function TestimonialsSection() {
 
                 {/* Content */}
                 <blockquote className="mb-6 text-sm leading-relaxed text-muted-foreground">
-                  "{testimonial.content}"
+                  &quot;{testimonial.content}&quot;
                 </blockquote>
 
                 {/* Author */}

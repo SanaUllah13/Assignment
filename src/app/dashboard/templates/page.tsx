@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
-import { Search, Plus, FileText, Star, BookOpen, Users, Zap, Copy, Eye, Edit, Trash2 } from 'lucide-react'
+
+import { Search, Plus, FileText, Star, BookOpen, Users, Zap, Copy, Eye } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -129,16 +129,16 @@ const templates: Template[] = [
 export default function TemplatesPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeTab, setActiveTab] = useState('all')
-  const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null)
+
 
   const filteredTemplates = templates.filter(template => {
     const matchesSearch = template.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         template.description.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesCategory = activeTab === 'all' || 
-                           activeTab === 'popular' && template.isPopular ||
-                           activeTab === 'favorites' && template.isFavorite ||
-                           template.category === activeTab
-    
+      template.description.toLowerCase().includes(searchQuery.toLowerCase())
+    const matchesCategory = activeTab === 'all' ||
+      activeTab === 'popular' && template.isPopular ||
+      activeTab === 'favorites' && template.isFavorite ||
+      template.category === activeTab
+
     return matchesSearch && matchesCategory
   })
 
@@ -224,7 +224,7 @@ export default function TemplatesPage() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => {/* Toggle favorite */}}
+                        onClick={() => {/* Toggle favorite */ }}
                       >
                         <Star className={`h-4 w-4 ${template.isFavorite ? 'fill-yellow-400 text-yellow-400' : ''}`} />
                       </Button>
@@ -290,7 +290,7 @@ export default function TemplatesPage() {
                             </div>
                           </DialogContent>
                         </Dialog>
-                        
+
                         <Button size="sm" className="flex-1" onClick={() => handleUseTemplate(template)}>
                           Use Template
                         </Button>

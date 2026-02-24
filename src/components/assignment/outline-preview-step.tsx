@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useState, useEffect } from 'react'
@@ -5,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { Textarea } from '@/components/ui/textarea'
+
 import { Plus, GripVertical, X, Zap } from 'lucide-react'
 import { useAuthStore } from '@/lib/store'
 
@@ -24,13 +25,14 @@ export function OutlinePreviewStep({ data, onChange }: OutlinePreviewStepProps) 
     if (data.outline.length === 0 && data.topic) {
       generateOutline()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const generateOutline = async () => {
     if (!data.topic || isGenerating) return
-    
+
     setIsGenerating(true)
-    
+
     // Simulate API call and credit usage
     const creditCost = 30
     if ((user?.credits || 0) < creditCost) {
@@ -38,7 +40,7 @@ export function OutlinePreviewStep({ data, onChange }: OutlinePreviewStepProps) 
       setIsGenerating(false)
       return
     }
-    
+
     // Mock outline generation based on topic
     const outlineItems = [
       'Introduction',
@@ -50,10 +52,10 @@ export function OutlinePreviewStep({ data, onChange }: OutlinePreviewStepProps) 
       'Conclusion and Implications',
       'References'
     ]
-    
+
     // Simulate delay
     await new Promise(resolve => setTimeout(resolve, 2000))
-    
+
     updateCredits((user?.credits || 0) - creditCost)
     onChange({ ...data, outline: outlineItems })
     setIsGenerating(false)
@@ -81,10 +83,10 @@ export function OutlinePreviewStep({ data, onChange }: OutlinePreviewStepProps) 
     if ((direction === 'up' && index === 0) || (direction === 'down' && index === data.outline.length - 1)) {
       return
     }
-    
+
     const newOutline = [...data.outline]
     const targetIndex = direction === 'up' ? index - 1 : index + 1
-    ;[newOutline[index], newOutline[targetIndex]] = [newOutline[targetIndex], newOutline[index]]
+      ;[newOutline[index], newOutline[targetIndex]] = [newOutline[targetIndex], newOutline[index]]
     onChange({ ...data, outline: newOutline })
   }
 
@@ -96,8 +98,8 @@ export function OutlinePreviewStep({ data, onChange }: OutlinePreviewStepProps) 
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span>Assignment Outline</span>
-              <Button 
-                onClick={generateOutline} 
+              <Button
+                onClick={generateOutline}
                 disabled={isGenerating || !data.topic}
                 size="sm"
               >

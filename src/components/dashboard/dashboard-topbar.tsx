@@ -1,13 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { 
-  Zap, 
-  User, 
-  LogOut, 
-  Settings, 
+import {
+  Zap,
+  User,
+  LogOut,
+  Settings,
   CreditCard,
   HelpCircle,
   Moon,
@@ -53,16 +53,16 @@ export function DashboardTopbar() {
     }, 3000)
   }
 
-  const creditColor = 
+  const creditColor =
     (user?.credits || 0) > 500 ? 'text-green-600' :
-    (user?.credits || 0) > 200 ? 'text-yellow-600' : 'text-red-600'
+      (user?.credits || 0) > 200 ? 'text-yellow-600' : 'text-red-600'
 
   return (
     <div className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center justify-between px-6">
         {/* Left side - Generate button */}
         <div className="flex items-center space-x-4">
-          <Button 
+          <Button
             onClick={handleGenerate}
             disabled={isGenerating || !user?.credits}
             className="h-10"
@@ -70,7 +70,7 @@ export function DashboardTopbar() {
             <Zap className="mr-2 h-4 w-4" />
             {isGenerating ? 'Generating...' : 'Generate'}
           </Button>
-          
+
           {isGenerating && (
             <div className="text-sm text-muted-foreground">
               AI is working on your assignment...

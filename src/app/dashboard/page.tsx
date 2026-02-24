@@ -23,7 +23,7 @@ export default function DashboardPage() {
           Welcome back, {user?.name}! 👋
         </h1>
         <p className="text-muted-foreground">
-          Ready to write your next great assignment? Let's get started.
+          Ready to write your next great assignment? Let&apos;s get started.
         </p>
       </div>
 
@@ -79,8 +79,8 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold capitalize">{user?.plan || 'Starter'}</div>
-            <Link 
-              href="/dashboard/billing" 
+            <Link
+              href="/dashboard/billing"
               className="text-xs text-blue-600 hover:underline"
             >
               Manage subscription

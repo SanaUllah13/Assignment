@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -57,8 +58,8 @@ export function TopicGuidanceStep({ data, onChange }: TopicGuidanceStepProps) {
 
               <div className="space-y-2">
                 <Label htmlFor="length">Target Length</Label>
-                <Select 
-                  value={data.length.toString()} 
+                <Select
+                  value={data.length.toString()}
                   onValueChange={(value) => handleChange('length', parseInt(value))}
                 >
                   <SelectTrigger>

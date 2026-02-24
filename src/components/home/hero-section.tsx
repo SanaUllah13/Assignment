@@ -56,7 +56,7 @@ export function HeroSection() {
             </h1>
 
             <p className="mb-10 text-xl leading-8 text-muted-foreground sm:text-2xl sm:leading-9">
-              From topic to polished draft with references. Edit in a powerful writer's workspace 
+              From topic to polished draft with references. Edit in a powerful writer&apos;s workspace
               and export to PDF or DOCX.{' '}
               <span className="font-semibold text-foreground">Review, cite, and make it yours.</span>
             </p>

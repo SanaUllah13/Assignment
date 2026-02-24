@@ -36,7 +36,7 @@ export function AuthModal({ open, onOpenChange, mode, onModeChange }: AuthModalP
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!formData.email || !formData.password) {
       toast.error('Please fill in all required fields')
       return
@@ -65,13 +65,13 @@ export function AuthModal({ open, onOpenChange, mode, onModeChange }: AuthModalP
       login(user)
       onOpenChange(false)
       toast.success(mode === 'signin' ? 'Signed in successfully! (Demo)' : 'Account created successfully! (Demo)')
-      
+
       // Reset form
       setFormData({ name: '', email: '', password: '' })
-      
+
       // Redirect to dashboard
       router.push('/dashboard')
-    } catch (error) {
+    } catch {
       toast.error('Something went wrong. Please try again.')
     } finally {
       setIsLoading(false)
@@ -81,7 +81,7 @@ export function AuthModal({ open, onOpenChange, mode, onModeChange }: AuthModalP
   const handleGoogleAuth = async () => {
     setIsLoading(true)
     await new Promise(resolve => setTimeout(resolve, 1000))
-    
+
     // Demo Google auth
     demoLogin()
     onOpenChange(false)
@@ -100,8 +100,8 @@ export function AuthModal({ open, onOpenChange, mode, onModeChange }: AuthModalP
             {isSignIn ? 'Sign in to your account' : 'Create your account'}
           </DialogTitle>
           <DialogDescription>
-            {isSignIn 
-              ? 'Welcome back! Please sign in to continue.' 
+            {isSignIn
+              ? 'Welcome back! Please sign in to continue.'
               : 'Get started with Assignly and write better assignments.'
             }
           </DialogDescription>
@@ -187,10 +187,10 @@ export function AuthModal({ open, onOpenChange, mode, onModeChange }: AuthModalP
             </div>
 
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading 
-                ? 'Please wait...' 
-                : isSignIn 
-                  ? 'Sign in' 
+              {isLoading
+                ? 'Please wait...'
+                : isSignIn
+                  ? 'Sign in'
                   : 'Create account'
               }
             </Button>
@@ -199,7 +199,7 @@ export function AuthModal({ open, onOpenChange, mode, onModeChange }: AuthModalP
           <div className="text-center text-sm text-muted-foreground">
             {isSignIn ? (
               <>
-                Don't have an account?{' '}
+                Don&apos;t have an account?{' '}
                 <button
                   type="button"
                   className="text-primary underline-offset-4 hover:underline"

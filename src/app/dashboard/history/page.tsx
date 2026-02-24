@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Search, Filter, FileText, Clock, MoreVertical, Eye, Download, Copy, Trash2 } from 'lucide-react'
+import { Search, FileText, Clock, MoreVertical, Eye, Download, Copy, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -20,7 +20,7 @@ export default function HistoryPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [filterStatus, setFilterStatus] = useState('all')
   const [filterSubject, setFilterSubject] = useState('all')
-  
+
   const { assignments } = useAssignmentStore()
 
   // Mock assignments if none exist
@@ -74,13 +74,13 @@ export default function HistoryPage() {
 
   const filteredAssignments = mockAssignments.filter(assignment => {
     const matchesSearch = assignment.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         assignment.keyPoints.toLowerCase().includes(searchQuery.toLowerCase())
+      assignment.keyPoints.toLowerCase().includes(searchQuery.toLowerCase())
     const matchesStatus = filterStatus === 'all' || assignment.status === filterStatus
-    const matchesSubject = filterSubject === 'all' || 
-                          (filterSubject === 'science' && assignment.title.toLowerCase().includes('climate')) ||
-                          (filterSubject === 'literature' && assignment.title.toLowerCase().includes('shakespeare')) ||
-                          (filterSubject === 'psychology' && assignment.title.toLowerCase().includes('mental health'))
-    
+    const matchesSubject = filterSubject === 'all' ||
+      (filterSubject === 'science' && assignment.title.toLowerCase().includes('climate')) ||
+      (filterSubject === 'literature' && assignment.title.toLowerCase().includes('shakespeare')) ||
+      (filterSubject === 'psychology' && assignment.title.toLowerCase().includes('mental health'))
+
     return matchesSearch && matchesStatus && matchesSubject
   })
 
@@ -162,7 +162,7 @@ export default function HistoryPage() {
                           {assignment.level}
                         </Badge>
                       </div>
-                      
+
                       <div className="flex items-center space-x-6 text-sm text-muted-foreground">
                         <div className="flex items-center space-x-1">
                           <FileText className="h-3 w-3" />
@@ -176,7 +176,7 @@ export default function HistoryPage() {
                           {assignment.style} • {assignment.tone}
                         </div>
                       </div>
-                      
+
                       <p className="text-sm text-muted-foreground">
                         Key points: {assignment.keyPoints}
                       </p>
@@ -187,7 +187,7 @@ export default function HistoryPage() {
                         <Eye className="mr-2 h-3 w-3" />
                         View
                       </Button>
-                      
+
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="sm">

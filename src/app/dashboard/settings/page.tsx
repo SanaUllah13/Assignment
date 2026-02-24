@@ -34,7 +34,7 @@ export default function SettingsPage() {
     email: 'john@example.com',
     bio: 'Graduate student studying computer science',
     avatar: '',
-    
+
     // Preferences
     defaultLevel: 'undergrad',
     defaultStyle: 'APA',
@@ -42,19 +42,19 @@ export default function SettingsPage() {
     language: 'en',
     timezone: 'America/New_York',
     theme: 'system',
-    
+
     // Notifications
     emailNotifications: true,
     assignmentUpdates: true,
     creditAlerts: true,
     weeklyDigest: false,
     marketingEmails: false,
-    
+
     // Privacy
     profileVisibility: 'private',
     shareUsage: false,
     cookieConsent: true,
-    
+
     // AI Settings
     creativityLevel: 'balanced',
     citationStyle: 'strict',
@@ -62,7 +62,7 @@ export default function SettingsPage() {
     autoSave: true
   })
 
-  const handleSettingChange = (key: string, value: any) => {
+  const handleSettingChange = (key: string, value: string | boolean | number) => {
     setSettings(prev => ({ ...prev, [key]: value }))
   }
 
@@ -550,7 +550,7 @@ export default function SettingsPage() {
                       Permanently delete your account and all associated data
                     </p>
                   </div>
-                  
+
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button variant="destructive">

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Menu, X, BookOpen, User, LogOut, Moon, Sun, Monitor } from 'lucide-react'
+import { Menu, BookOpen, User, LogOut, Moon, Sun, Monitor } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
@@ -14,9 +14,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
 } from '@/components/ui/dropdown-menu'
 import { AuthModal } from '@/components/auth/auth-modal'
 import { useAuthStore } from '@/lib/store'
@@ -32,7 +29,7 @@ export function Navbar() {
   const [authModalOpen, setAuthModalOpen] = useState(false)
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin')
   const { isAuthenticated, user, logout } = useAuthStore()
-  const { setTheme, theme } = useTheme()
+  const { setTheme } = useTheme()
   const router = useRouter()
 
   const handleAuthClick = (mode: 'signin' | 'signup') => {

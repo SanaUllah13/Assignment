@@ -49,7 +49,7 @@ export const useAuthStore = create<AuthState>()(
   )
 )
 
-interface Assignment {
+export interface Assignment {
   id: string
   title: string
   content: string
@@ -65,7 +65,7 @@ interface Assignment {
   status: 'draft' | 'completed'
 }
 
-interface Reference {
+export interface Reference {
   id: string
   title: string
   author: string

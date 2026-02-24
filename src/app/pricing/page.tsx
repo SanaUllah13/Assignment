@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Tooltip,
   TooltipContent,
@@ -210,11 +210,11 @@ export default function PricingPage() {
                     </Badge>
                   </div>
                 )}
-                
+
                 <CardHeader className="text-center">
                   <CardTitle className="text-2xl">{plan.name}</CardTitle>
                   <CardDescription className="text-base">{plan.description}</CardDescription>
-                  
+
                   <div className="pt-4">
                     <div className="flex items-baseline justify-center gap-2">
                       <span className="text-4xl font-bold">
@@ -229,7 +229,7 @@ export default function PricingPage() {
                         /{billingCycle === 'monthly' ? 'month' : 'month, billed yearly'}
                       </span>
                     </div>
-                    
+
                     <div className="mt-2 flex items-center justify-center gap-1 text-sm text-muted-foreground">
                       <span>{plan.credits.toLocaleString()} credits/month</span>
                       <TooltipProvider>
@@ -247,8 +247,8 @@ export default function PricingPage() {
                 </CardHeader>
 
                 <CardContent>
-                  <Button 
-                    className="mb-6 w-full" 
+                  <Button
+                    className="mb-6 w-full"
                     variant={plan.popular ? 'default' : 'outline'}
                     onClick={() => handleSelectPlan(plan.name)}
                   >
@@ -285,7 +285,7 @@ export default function PricingPage() {
               </CardHeader>
               <CardContent className="space-y-4 text-sm text-muted-foreground">
                 <p>
-                  Credits power Assignly's AI features. Here's how they work:
+                  Credits power Assignly&apos;s AI features. Here&apos;s how they work:
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -330,7 +330,7 @@ export default function PricingPage() {
               <div className="text-left">
                 <h4 className="mb-2 font-semibold">What happens if I exceed my credits?</h4>
                 <p className="text-sm text-muted-foreground">
-                  Your account won't be blocked. You'll be prompted to upgrade or wait for next month's credits.
+                  Your account won&apos;t be blocked. You&apos;ll be prompted to upgrade or wait for next month&apos;s credits.
                 </p>
               </div>
               <div className="text-left">

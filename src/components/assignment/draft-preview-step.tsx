@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useState, useEffect } from 'react'
@@ -85,13 +86,14 @@ export function DraftPreviewStep({ data, onChange }: DraftPreviewStepProps) {
     if (!data.draft && data.outline.length > 0) {
       generateDraft()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const generateDraft = async () => {
     if (!data.topic || !data.outline.length || isGenerating) return
-    
+
     setIsGenerating(true)
-    
+
     // Simulate API call and credit usage
     const creditCost = Math.ceil(data.length / 5) // 1 credit per 5 words approximately
     if ((user?.credits || 0) < creditCost) {
@@ -99,10 +101,10 @@ export function DraftPreviewStep({ data, onChange }: DraftPreviewStepProps) {
       setIsGenerating(false)
       return
     }
-    
+
     // Simulate delay for AI generation
     await new Promise(resolve => setTimeout(resolve, 3000))
-    
+
     // Use sample draft for demo purposes
     let generatedDraft = sampleDraft
     if (data.topic.toLowerCase().includes('social media')) {
@@ -115,7 +117,7 @@ export function DraftPreviewStep({ data, onChange }: DraftPreviewStepProps) {
 
 This assignment explores the complex topic of ${data.topic.toLowerCase()}, examining its various dimensions and implications. Through careful analysis and research, we will investigate the key factors that contribute to this subject and its broader significance in contemporary discourse.
 
-${data.outline.map((section: string, index: number) => `
+${data.outline.map((section: string) => `
 ## ${section}
 
 This section will examine ${section.toLowerCase()} in relation to ${data.topic.toLowerCase()}. Drawing upon recent research and established theoretical frameworks, we will analyze the key components and their interconnections.
@@ -128,7 +130,7 @@ This section will examine ${section.toLowerCase()} in relation to ${data.topic.t
 
 [References would be listed here in ${data.style} format, including all sources cited throughout the document.]`
     }
-    
+
     updateCredits((user?.credits || 0) - creditCost)
     onChange({ ...data, draft: generatedDraft })
     setIsGenerating(false)
@@ -165,8 +167,8 @@ This section will examine ${section.toLowerCase()} in relation to ${data.topic.t
                     <Eye className="mr-2 h-4 w-4" />
                     {showPreview ? 'Edit' : 'Preview'}
                   </Button>
-                  <Button 
-                    onClick={generateDraft} 
+                  <Button
+                    onClick={generateDraft}
                     disabled={isGenerating || !data.outline.length}
                     size="sm"
                   >
@@ -197,9 +199,9 @@ This section will examine ${section.toLowerCase()} in relation to ${data.topic.t
               {data.draft && !isGenerating && (
                 <div className="space-y-4">
                   {showPreview ? (
-                    <div 
+                    <div
                       className="prose prose-sm max-w-none border rounded-lg p-4 h-96 overflow-y-auto bg-muted/30"
-                      dangerouslySetInnerHTML={{ 
+                      dangerouslySetInnerHTML={{
                         __html: data.draft.replace(/\n/g, '<br>').replace(/## /g, '<h2>').replace(/<h2>/g, '</p><h2 class="font-bold text-lg mt-4 mb-2">').replace(/<\/h2>/g, '</h2><p>') + '</p>'
                       }}
                     />
@@ -222,8 +224,8 @@ This section will examine ${section.toLowerCase()} in relation to ${data.topic.t
                       <p className="text-sm">No draft generated yet</p>
                       <p className="text-xs mt-1">Complete the outline first</p>
                     </div>
-                    <Button 
-                      onClick={generateDraft} 
+                    <Button
+                      onClick={generateDraft}
                       disabled={!data.outline.length}
                     >
                       <Zap className="mr-2 h-4 w-4" />
@@ -311,10 +313,10 @@ This section will examine ${section.toLowerCase()} in relation to ${data.topic.t
                   <span>{data.outline.length}</span>
                 </div>
               </div>
-              
+
               {data.draft && (
                 <div className="mt-4 p-3 bg-green-50 dark:bg-green-950/20 rounded text-xs text-green-700 dark:text-green-400">
-                  ✅ Draft generated successfully! 
+                  ✅ Draft generated successfully!
                   Credits used: {Math.ceil(data.length / 5)}
                 </div>
               )}

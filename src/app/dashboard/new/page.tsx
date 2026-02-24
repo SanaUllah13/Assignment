@@ -3,13 +3,13 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Stepper, Step } from '@/components/ui/stepper'
 import { TopicGuidanceStep } from '@/components/assignment/topic-guidance-step'
 import { OutlinePreviewStep } from '@/components/assignment/outline-preview-step'
 import { DraftPreviewStep } from '@/components/assignment/draft-preview-step'
 import { EditorExportStep } from '@/components/assignment/editor-export-step'
-import { useAssignmentStore } from '@/lib/store'
+import { useAssignmentStore, type Reference } from '@/lib/store'
 import { ArrowLeft, ArrowRight, Save } from 'lucide-react'
 
 const steps: Step[] = [
@@ -50,9 +50,9 @@ export default function NewAssignmentPage() {
     keyPoints: '',
     outline: [] as string[],
     draft: '',
-    references: [] as any[]
+    references: [] as Reference[]
   })
-  
+
   const { addAssignment, setCurrentAssignment } = useAssignmentStore()
   const router = useRouter()
 
@@ -84,7 +84,7 @@ export default function NewAssignmentPage() {
       wordCount: formData.draft.split(' ').length,
       status: 'draft' as const
     }
-    
+
     addAssignment(assignment)
     setCurrentAssignment(assignment)
   }
@@ -98,28 +98,28 @@ export default function NewAssignmentPage() {
     switch (currentStep) {
       case 0:
         return (
-          <TopicGuidanceStep 
+          <TopicGuidanceStep
             data={formData}
             onChange={setFormData}
           />
         )
       case 1:
         return (
-          <OutlinePreviewStep 
+          <OutlinePreviewStep
             data={formData}
             onChange={setFormData}
           />
         )
       case 2:
         return (
-          <DraftPreviewStep 
+          <DraftPreviewStep
             data={formData}
             onChange={setFormData}
           />
         )
       case 3:
         return (
-          <EditorExportStep 
+          <EditorExportStep
             data={formData}
             onChange={setFormData}
           />
@@ -168,8 +168,8 @@ export default function NewAssignmentPage() {
       <Card>
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               onClick={handleBack}
               disabled={currentStep === 0}
             >
@@ -178,15 +178,15 @@ export default function NewAssignmentPage() {
             </Button>
 
             <div className="flex items-center space-x-2">
-              <Button 
-                variant="ghost" 
+              <Button
+                variant="ghost"
                 onClick={handleSaveDraft}
                 disabled={!formData.topic}
               >
                 <Save className="mr-2 h-4 w-4" />
                 Save Draft
               </Button>
-              
+
               {currentStep === steps.length - 1 ? (
                 <Button onClick={handleFinish} disabled={!canProceed()}>
                   Finish Assignment

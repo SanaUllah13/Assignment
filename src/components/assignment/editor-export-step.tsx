@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useState } from 'react'
@@ -7,12 +8,12 @@ import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
-import { 
-  Download, 
-  FileText, 
-  Eye, 
-  Edit3, 
-  Clock, 
+import {
+  Download,
+  FileText,
+  Eye,
+  Edit3,
+  Clock,
   BarChart3,
   BookOpen,
   Link,
@@ -36,10 +37,10 @@ export function EditorExportStep({ data, onChange }: EditorExportStepProps) {
 
   const handleExport = async () => {
     setIsExporting(true)
-    
+
     // Simulate export process
     await new Promise(resolve => setTimeout(resolve, 2000))
-    
+
     // In a real app, this would trigger file download
     const blob = new Blob([data.draft], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
@@ -47,7 +48,7 @@ export function EditorExportStep({ data, onChange }: EditorExportStepProps) {
     a.href = url
     a.download = `${data.topic || 'assignment'}.${exportFormat === 'pdf' ? 'pdf' : exportFormat === 'docx' ? 'docx' : 'txt'}`
     a.click()
-    
+
     setIsExporting(false)
   }
 
@@ -59,7 +60,7 @@ export function EditorExportStep({ data, onChange }: EditorExportStepProps) {
     const start = textarea.selectionStart
     const end = textarea.selectionEnd
     const selectedText = textarea.value.substring(start, end)
-    
+
     if (!selectedText) return
 
     let formattedText = selectedText
@@ -138,10 +139,10 @@ export function EditorExportStep({ data, onChange }: EditorExportStepProps) {
 
               {/* Content Area */}
               {isPreview ? (
-                <div 
+                <div
                   className="prose prose-sm max-w-none border rounded-lg p-6 h-96 overflow-y-auto bg-background"
                   style={{ fontFamily: 'Georgia, serif', fontSize: '12pt', lineHeight: '1.5' }}
-                  dangerouslySetInnerHTML={{ 
+                  dangerouslySetInnerHTML={{
                     __html: data.draft
                       .replace(/\n\n/g, '</p><p>')
                       .replace(/\n/g, '<br>')
@@ -248,10 +249,10 @@ export function EditorExportStep({ data, onChange }: EditorExportStepProps) {
                 <p>• Ready for submission</p>
               </div>
 
-              <Button 
+              <Button
                 onClick={handleExport}
                 disabled={!data.draft || isExporting}
-                size="sm" 
+                size="sm"
                 className="w-full"
               >
                 <Download className="mr-2 h-3 w-3" />
@@ -296,7 +297,7 @@ export function EditorExportStep({ data, onChange }: EditorExportStepProps) {
                   </div>
                 </DialogContent>
               </Dialog>
-              
+
               <Button variant="outline" size="sm" className="w-full text-xs">
                 🔤 Check Grammar
               </Button>
